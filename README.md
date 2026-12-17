@@ -1,12 +1,15 @@
-# Project Zomboid macOS installer
+# Project Zomboid files for pziOS
 
-This public repository is a **template only**. Do not run its workflow here: downloaded game files are uploaded as an Actions artifact, which may be publicly accessible from this public repository.
+> **This repository is a template, not an installer.** It provides a GitHub Actions workflow to download Project Zomboid files for pziOS; it does not create or install a macOS app.
 
-To use it safely:
+## Before you start
 
-1. Create your own **private** repository from this template.
-2. In your private copy, add an Actions repository secret named `STEAM_PASSWORD` containing your own Steam password.
-3. Use a Steam account that owns Project Zomboid.
-4. Run the **Download Steam Files** workflow in your private copy.
+**Use a private copy:** Don’t run the workflow in this public repository, since its artifact **WILL** be accessible to people who can view the repo. **Use this template** to create a new **private** repository.
 
-Workflow inputs, including your Steam username and Steam Guard code, may be visible to people who have access to your private copy. Only run it in a repository whose access you trust.
+## Download the game files
+
+1. **Add your Steam password:** In your new repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `STEAM_PASSWORD`. Use an account that owns Project Zomboid; never put your password in a workflow input or commitit.
+
+2. **Run the workflow:** Go to **Actions → Download Steam Files → Run workflow**. Enter your Steam username and current Steam Guard code.(Note: People with access to the repo can see workflow inputs, including that code. thats another reason we dont do it here)
+
+3. **Geting the files:** When the run finishes, download the `pzios-game-files` artifact from its summary, extract it, and use the `pz_files` folder with pziOS. Keep the artifact private; **Don’t redistribute the game files.**
