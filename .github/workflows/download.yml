@@ -1,0 +1,50 @@
+name: Download Steam Files
+
+on:
+  workflow_dispatch:
+    inputs:
+      steam_username:
+        description: 'Steam account username'
+        required: true
+        type: string
+      steam_guard_code:
+        description: 'Enter 5-Digit Steam Guard Code'
+        required: true
+        type: string
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SteamCMD
+        uses: Lordfirespeed/setup-steamcmd@e795a2e9425f06fea74de0a691d4e07a8d728522
+
+      - name: Download Game Files
+        env:
+          STEAM_USERNAME: ${{ inputs.steam_username }}
+          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
+          STEAM_GUARD_CODE: ${{ inputs.steam_guard_code }}
+        run: |
+          if [[ -z "$STEAM_PASSWORD" ]]; then
+            echo "::error::Set the STEAM_PASSWORD repository secret before running this workflow."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/pz_files"
+          steamcmd +@sSteamCmdForcePlatformType macos +force_install_dir "$RUNNER_TEMP/pz_files" +login "$STEAM_USERNAME" "$STEAM_PASSWORD" "$STEAM_GUARD_CODE" +app_update 108600 validate +quit
+
+      - name: Prepare files for pziOS
+        run: |
+          if ! find "$RUNNER_TEMP/pz_files" -name projectzomboid.jar -print -quit | grep -q .; then
+            echo "::error::Project Zomboid files were not found in the SteamCMD download."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/pzios-artifact"
+          mv "$RUNNER_TEMP/pz_files" "$RUNNER_TEMP/pzios-artifact/pz_files"
+
+      - name: Upload pziOS game files
+        uses: actions/upload-artifact@v4
+        with:
+          name: pzios-game-files
+          path: ${{ runner.temp }}/pzios-artifact/**
+          if-no-files-found: error
+          include-hidden-files: true
