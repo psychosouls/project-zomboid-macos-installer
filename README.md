@@ -15,4 +15,6 @@ If you do not know how to copy the template on mobile, go to share and copy the 
 
 2. **Run the workflow:** Go to **Actions → Download Steam Files → Run workflow**. Enter your Steam username and current Steam Guard code.(Note: People with access to the repo can see workflow inputs, including that code. thats another reason we dont do it here)
 
-3. **Geting the files:** When the run finishes, download the `pzios-game-files` artifact from its summary, extract it, and use the `pz_files` folder with pziOS. Keep the artifact private; **Don’t redistribute the game files.**
+3. **Geting the files:** When the run finishes, download the `pzios-game-files` artifact from its summary, extract it, and use the `pz_files` folder with pziOS. Keep the artifact private; 
+
+**Don’t redistribute the game files.**
