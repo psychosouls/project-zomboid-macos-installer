@@ -13,8 +13,11 @@ If you do not know how to copy the template on mobile, go to share and copy the 
 
 1. **Add your Steam password:** In your new repo, go to **Settings (settings is in github browser not the app) → Secrets and variables → Actions → New repository secret**. Name it `STEAM_PASSWORD`. Use an account that owns Project Zomboid; never put your password in a workflow input or commitit. 
 
-2. **Run the workflow:** Go to **Actions → Download Steam Files → Run workflow**. Enter your Steam username and current Steam Guard code.(Note: People with access to the repo can see workflow inputs, including that code. thats another reason we dont do it here)
+2. **Run the workflow:** Go to **Actions → Download Steam Files → Run workflow**. Enter your Steam username and current Steam Guard code.
+(Note: People with access to the repo can see workflow inputs, including that code. thats another reason we dont do it here)
 
-3. **Geting the files:** When the run finishes, download the `pzios-game-files` artifact from its summary, extract it, and use the `pz_files` folder with pziOS. Keep the artifact private; 
+3. **Geting the files:** When the run finishes, download the `pzios-game-files` artifact from its summary, extract it, and use the `pz_files` folder with pziOS. Keep the artifact private. 
+
+Note: need to be on the website. 
 
 **Don’t redistribute the game files.**
