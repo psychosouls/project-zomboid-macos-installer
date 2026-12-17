@@ -6,6 +6,9 @@
 
 **Use a private copy:** Don’t run the workflow in this public repository, since its artifact **WILL** be accessible to people who can view the repo. **Use this template** to create a new **private** repository.
 
+If you do not know how to copy the template on mobile, go to share and copy the link, then go to safari paste then 
+/generate
+
 ## Download the game files
 
 1. **Add your Steam password:** In your new repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `STEAM_PASSWORD`. Use an account that owns Project Zomboid; never put your password in a workflow input or commitit.
